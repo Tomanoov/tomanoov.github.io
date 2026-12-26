@@ -1,4 +1,7 @@
-<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NEYROROOM</title>
-<style>body{margin:0;background:#fafaf7;color:#202122;display:grid;min-height:100svh;place-items:center;font-family:Arial,sans-serif}main{width:min(86vw,820px)}main:before{content:"";display:block;width:52px;height:12px;background:#bcf436}h1{font-size:min(12vw,110px);letter-spacing:-.065em;margin:.25em 0}p{font-size:clamp(18px,3vw,26px);max-width:38ch;line-height:1.45}</style></head>
-<body><main><h1>NEYROROOM</h1><p>Практика работы с нейросетями. Здесь будут выходить разборы инструментов и экспериментов.</p></main></body></html>
+---
+layout: room
+title: Журнал о нейросетях
+---
+<section><h1>ИИ становится умнее.<br><mark>А ты?</mark></h1><p>NEYROROOM — журнал о работе с нейросетями. Разбираем инструменты и показываем на примерах, как применять их для текста, графики и видео.</p></section>
+<h2 id="read">Статьи</h2>
+{% for post in site.posts %}<a class="row" href="{{ post.url }}">{{ post.title | escape }} ↗</a>{% else %}<aside>Здесь появятся первые статьи. А пока можно <a style="text-decoration:underline" href="https://t.me/tomanoov">заглянуть в Telegram</a>.</aside>{% endfor %}
