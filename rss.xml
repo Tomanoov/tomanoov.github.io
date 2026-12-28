@@ -1,17 +1,39 @@
 ---
+layout: null
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>NEYROROOM</title>
     <link>https://tomanoov.github.io/</link>
-    <description>Практика работы с нейросетями. Разборы инструментов и экспериментов.</description>
+    <description>Николай Туманов о нейросетях. Практические разборы и эксперименты.</description>
     <language>ru</language>
     <atom:link href="https://tomanoov.github.io/rss.xml" rel="self" type="application/rss+xml"/>
-  {% assign entries = site.posts | where: "dzen", true | sort: "date" | reverse %}{% for entry in entries %}
-<item><title>{{ entry.title | xml_escape }}</title><link>https://tomanoov.github.io{{ entry.url }}</link><guid>https://tomanoov.github.io{{ entry.url }}</guid>
-<pubDate>{{ entry.date | default: site.time | date_to_rfc822 }}</pubDate>
-<description>{{ entry.content | strip_html | truncate: 180 | xml_escape }}</description>
-<content:encoded><![CDATA[{{ entry.content }}]]></content:encoded></item>
-{% endfor %}</channel>
+    {% assign root = 'https://tomanoov.github.io' -%}
+    {% assign sent = 0 -%}
+    {% for entry in site.posts -%}
+      {% unless entry.dzen == 'draft' or entry.dzen == true or entry.dzen == 'publish' %}{% continue %}{% endunless -%}
+      {% assign url = entry.url | prepend: root -%}
+      {% assign clean = site.data.dzen_content[entry.url] -%}
+      {% assign body = clean | default: entry.content | strip -%}
+      {% assign plain = body | strip_html | strip_newlines | strip -%}
+      {% if plain == empty or entry.title == empty %}{% continue %}{% endif -%}
+      {% assign cover = entry.cover | default: '' -%}
+      {% assign prefix = cover | slice: 0, 1 -%}
+      {% if prefix == '/' %}{% assign cover = cover | prepend: root %}{% endif -%}
+      <item>
+        <title>{{ entry.title | xml_escape }}</title>
+        <link>{{ url | xml_escape }}</link>
+        <guid isPermaLink="true">{{ url | xml_escape }}</guid>
+        <pubDate>{{ entry.date | date_to_rfc822 }}</pubDate>
+        {% unless entry.dzen == 'publish' %}<category>native-draft</category>{% endunless %}
+        <category>format-article</category>
+        <description>{{ entry.description | default: plain | truncate: 180 | xml_escape }}</description>
+        {% if cover != empty %}<enclosure url="{{ cover | xml_escape }}" type="{{ entry.cover_type | default: 'image/jpeg' | xml_escape }}"{% if entry.cover_bytes %} length="{{ entry.cover_bytes }}"{% endif %}/>{% endif %}
+        <content:encoded><![CDATA[{{ body | replace: ']]>', ']]]]><![CDATA[>' }}]]></content:encoded>
+      </item>
+      {% assign sent = sent | plus: 1 -%}
+      {% if sent >= 500 %}{% break %}{% endif -%}
+    {% endfor %}
+  </channel>
 </rss>
