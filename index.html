@@ -2,6 +2,6 @@
 layout: room
 title: Журнал о нейросетях
 ---
-<section><h1>ИИ становится умнее.<br><mark>А ты?</mark></h1><p>NEYROROOM — журнал о работе с нейросетями. Разбираем инструменты и показываем на примерах, как применять их для текста, графики и видео.</p></section>
+<section><h1>ИИ становится умнее.<br><mark>А ты?</mark></h1><p>NEYROROOM — авторский журнал Николая Туманова о работе с нейросетями. Разбираем инструменты и показываем на примерах, как применять их для текста, графики и видео.</p><p><a style="text-decoration:underline" href="https://dzen.ru/tomanoov">Николай Туманов | Нейросети в Дзене ↗</a></p></section>
 <h2 id="read">Статьи</h2>
 {% for post in site.posts %}<a class="row" href="{{ post.url }}">{{ post.title | escape }} ↗</a>{% else %}<aside>Здесь появятся первые статьи. А пока можно <a style="text-decoration:underline" href="https://t.me/tomanoov">заглянуть в Telegram</a>.</aside>{% endfor %}
