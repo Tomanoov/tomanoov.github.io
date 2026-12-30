@@ -13,6 +13,8 @@ layout: null
     {% assign sent = 0 -%}
     {% for entry in site.posts -%}
       {% unless entry.dzen == 'draft' or entry.dzen == true %}{% continue %}{% endunless -%}
+      {% assign manual = site.data.channel_links[entry.url] -%}
+      {% if manual %}{% continue %}{% endif -%}
       {% assign url = entry.url | prepend: root -%}
       {% assign clean = site.data.dzen_content[entry.url] -%}
       {% assign body = clean | default: entry.content | strip -%}
